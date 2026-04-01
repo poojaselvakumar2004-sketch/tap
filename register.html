@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🖌️Art Registration</title>
+    <link rel="icon" href="but.jpg">
+    <title>Art Class Registration</title>
+</head>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* LEFT IMAGE */
+        .left {
+            width: 50%;
+            background-image: url("lion.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* RIGHT FORM */
+        .right {
+            width: 50%;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-box {
+            width: 380px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff4b5c;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border-radius: 8px;
+            border: 1px solid gray;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        .btn {
+            background: #ff4b5c;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #ff9966;
+        }
+
+
+        @media (max-width: 768px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .left, .right {
+        width: 100%;
+    }
+}
+    </style>
+
+
+<body>
+
+    
+
+<div class="container">
+
+    <!-- LEFT IMAGE -->
+    <div class="left"></div>
+
+    <!-- RIGHT FORM -->
+    <div class="right">
+        <div class="form-box">
+            <h2>🎨 Register</h2>
+
+            <form onsubmit="submitForm(event)">
+
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="text" name="location" placeholder="Location" required>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+                <input type="email" name="email" placeholder="Email ID" required>
+
+                <label>Age Category</label>
+                <select name="age" required>
+                    <option vaue="10-18">10 - 18</option>
+                    <option value="18-28">18 - 28</option>
+                    <option value="28+">28+</option>
+                </select>
+
+                <label>Gender</label>
+                <select name="gender" required>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+
+                <label>Date of Birth</label>
+                <input type="date" name="dob" required>
+
+                <label>Level</label>
+                <select name="level" required>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Middle">Middle</option>
+                    <option value="pro">Pro</option>
+                </select>
+
+                <label>Art Materials</label><br>
+                <input type="checkbox" name="material" value="pencil"> Pencil<br>
+                <input type="checkbox" name="material" value="Colour"> Colour<br>
+                <input type="checkbox" name="material" value="Mandala"> Mandala Art<br>
+
+                <br>
+                <input type="submit" value="Next ➡️" class="btn">
+
+            </form>
+        </div>
+    </div>
+
+</div>
+<script>
+    function submitForm(e) {
+
+        e.preventDefault();
+
+        let formData = new FormData(e.target);
+
+        fetch("https://script.google.com/macros/s/AKfycbzT14RzsGT-LChYYpZieITvHQLT0hESXz0uwm74W4r8yphrgwKYmz4NtLEjmRP_T_FJEw/exec", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => {
+            window.location.href = "wifi.html";
+        })
+        .catch(error => {
+            alert("Error submitting form ❗");
+        });
+    }
+    </script>
+
+
+
+
+
+
+</body>
+</html>
+
+
+ 
+
+            
+        
+        
+
